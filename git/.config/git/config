@@ -1,7 +1,7 @@
 [user]
 	email = rizal.arfiyan.23@gmail.com
 	name = Rizal Arfiyan
-	signingkey = 8867F0BB14970408
+#	signingkey = 8867F0BB14970408
 [http]
 	postBuffer = 157286400
 [core]
@@ -11,7 +11,7 @@
     defaultBranch = master
 [pull]
     rebase = true
-[commit]
-	gpgsign = true
-[tag]
-	gpgSign = true
+#[commit]
+#	gpgsign = true
+#[tag]
+#	gpgSign = true

@@ -11,7 +11,7 @@ export COLORTERM="${COLORTERM:-truecolor}"
 export TERM="${TERM:-xterm-256color}"
 
 # --- Editors ---
-export EDITOR="nano"
+export EDITOR="nvim"
 export VISUAL="${VISUAL:-$EDITOR}"
 export SYSTEMD_EDITOR="${VISUAL}"
 

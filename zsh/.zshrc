@@ -9,3 +9,5 @@ source "${ZSH_CONFIG_DIR}/keybindings.zsh"
 source "${ZSH_CONFIG_DIR}/aliases.zsh"
 source "${ZSH_CONFIG_DIR}/functions.zsh"
 source "${ZSH_CONFIG_DIR}/integrations.zsh"
+
+eval "$(atuin init zsh)"

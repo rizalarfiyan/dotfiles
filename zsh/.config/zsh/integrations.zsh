@@ -20,10 +20,6 @@ if command -v fzf >/dev/null 2>&1; then
   _evalcache fzf --zsh
 fi
 
-# atuin — shell history
-. "$HOME/.atuin/bin/env"
-_evalcache atuin init zsh
-
 # starship — prompt
 if command -v starship >/dev/null 2>&1; then
   _evalcache starship init zsh
