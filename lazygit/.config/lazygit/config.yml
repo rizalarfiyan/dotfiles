@@ -1,19 +1,28 @@
 gui:
   showCommandLog: false
   showFileTree: true
+  showNumstatInFilesView: true
   showListFooter: false
   showRandomTip: false
   showBottomLine: true
-  showIcons: true
-  border: "single"
+  nerdFontsVersion: "3"
+  border: rounded
+  sidePanelWidth: 0.28
+  mainPanelSplitMode: flexible
+  splitDiff: always
+  wrapLinesInDiffView: true
+  showBranchCommitHash: true
   theme:
-    activeBorderColor:
-      - green
-      - bold
-    inactiveBorderColor:
-      - white
-    optionsTextColor:
-      - blue
+    activeBorderColor: ['#fabd2f', bold]
+    inactiveBorderColor: ['#665c54']
+    searchingActiveBorderColor: ['#8ec07c', bold]
+    optionsTextColor: ['#fabd2f']
+    selectedLineBgColor: ['#504945']
+    inactiveViewSelectedLineBgColor: ['#282828']
+    cherryPickedCommitFgColor: ['#b8bb26']
+    markedBaseCommitFgColor: ['#83a598']
+    unstagedChangesColor: ['#fb4934']
+    defaultFgColor: ['#ebdbb2']
   mouseEvents: true
   skipDiscardChangeWarning: false
   showFileIcons: true
@@ -21,17 +30,17 @@ gui:
     show: true
   language: "auto"
 git:
+  diffContextSize: 4
   diffRenderers:
-    - colorArg: always
-      useConfig: false
-      type: rawGit
+    - command: delta --dark --paging=never {{if gt .width 160}}--side-by-side{{end}}
+      name: delta
+    - type: rawGit
+      name: default
   log:
     showWholeGraph: true
     showIcons: true
   merging:
     args: "--no-edit"
-  branch:
-    showCommitHash: true
   pull:
     mode: "rebase"
   push:

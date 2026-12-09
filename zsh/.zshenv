@@ -42,6 +42,7 @@ export EZA_CONFIG_DIR="${XDG_CONFIG_HOME}/eza"
 export EZA_COLORS="di=38;5;75:ln=38;5;215:ex=38;5;120"
 export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME}/ripgrep/ripgrep.conf"
 export YAZI_CONFIG_HOME="${XDG_CONFIG_HOME}/yazi"
+export HELIX_RUNTIME="${XDG_DATA_HOME}/helix/runtime"
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml"
 
 # --- Path Construction ---

@@ -5,20 +5,29 @@ GNU Stow packages for a Linux workstation. `manage.sh` links each package into
 
 ## First-time setup (Ubuntu/Debian or Arch)
 
-Install the editor and common tools with the helper:
+Install the editors, file manager, and common tools with the helper:
 
 ```sh
 ./manage.sh install-deps
 ```
 
-The helper uses apt on Ubuntu/Debian and pacman on Arch. On both distributions,
-it installs mise under `~/bin` and Atuin, Starship, and Tree-sitter CLI under
+The helper uses apt on Ubuntu/Debian and pacman on Arch. It downloads Yazi and
+Helix release binaries for both distributions. Yazi installs `yazi` and `ya`
+under `~/.local/bin`. Helix installs `hx` there and its runtime under
+`~/.local/share/helix/runtime`.
+LazyGit also comes from its upstream GitHub release and installs to
+`~/.local/bin/lazygit`.
+The [Yazi installation docs](https://yazi-rs.github.io/docs/installation/)
+provide the binary releases. Helix's [release instructions](https://github.com/helix-editor/helix/blob/master/book/src/install.md)
+explain its runtime directory. On both distributions, it
+installs mise under `~/bin` and Atuin, Starship, and Tree-sitter CLI under
 `~/.local/bin`, skipping each installer when its binary is already present.
 Tree-sitter CLI is downloaded from its GitHub release, so that step does not
-use Node.js. mise manages the latest Go and Node.js versions globally. The
-helper offers to change your login shell to zsh when needed. On Ubuntu, `eza`,
-`gping`, and `lazygit` are skipped with a warning if they are missing from the
-enabled apt repositories.
+use Node.js. mise manages the latest Go and Node.js versions globally and uses
+Go to install `gopls` into `~/go/bin` for Helix. The helper offers to change
+your login shell to zsh when needed. Optional packages such as `eza`, `gping`,
+`resvg`, and `7zip` are skipped with a warning when missing from enabled apt
+repositories.
 
 Core package commands (Ubuntu's optional packages may not exist in every
 release's enabled repositories) are:
@@ -27,12 +36,33 @@ release's enabled repositories) are:
 # Ubuntu / Debian
 sudo apt-get update
 sudo apt-get install -y git zip unzip stow zsh curl wget fzf zoxide ripgrep \
-  fd-find bat eza jq tmux direnv gping lazygit neovim build-essential make gcc \
-  xclip python3 python3-venv
+  fd-find bat eza jq tmux direnv gping neovim build-essential make gcc \
+  xclip python3 python3-venv file ffmpeg poppler-utils
 
 # Arch Linux
 sudo pacman -Syu --needed git zip unzip stow zsh curl wget fzf zoxide ripgrep \
-  fd bat eza jq tmux direnv gping lazygit neovim base-devel xclip python
+  fd bat eza jq tmux direnv gping neovim file ffmpeg 7zip \
+  poppler resvg base-devel xclip python
+```
+
+`manage.sh install-deps` downloads Yazi, Helix, and LazyGit binaries from their
+upstream GitHub releases after installing system dependencies.
+
+To roll back the Yazi/Helix binaries and config links, run:
+
+```sh
+./manage.sh delete yazi helix
+rm -f "$HOME/.local/bin/yazi" "$HOME/.local/bin/ya" "$HOME/.local/bin/hx"
+rm -rf "$HOME/.local/share/helix"
+```
+
+The current installer no longer adds a Yazi APT source. If an earlier version
+added it, remove its source and keyring with:
+
+```sh
+sudo rm -f /etc/apt/sources.list.d/yazi.list
+sudo rm -f /usr/share/keyrings/yazi-keyring.gpg
+sudo apt-get update
 ```
 
 The helper installs Atuin, Starship, and Tree-sitter under `~/.local/bin`, and
@@ -58,9 +88,49 @@ itself is installed by the commands above.
 ## Link the configuration
 
 ```sh
-./manage.sh stow nvim zsh
+./manage.sh stow nvim helix yazi zsh
 nvim
 ```
+
+Helix is available as `hx` or `helix`; start it with `hx` or open a file with
+`hx path/to/file.go`. Its configuration uses relative line numbers, multiple
+buffers, soft wrapping, automatic formatting, and the Go language server. In a
+Go project, `gopls` provides completion, diagnostics, references, and
+navigation. Use `:health` in Helix to inspect editor and language-server
+health. The first use of `gopls` may take a moment while it indexes a project.
+In normal mode, press `Space` then `=` to run the formatter (`:format`). Go
+also formats on save when `gopls` is available.
+
+Start or resume the tmux session with `tmux new-session -A -s helix`, then
+launch `hx` inside it. From Helix, press `Space` then `t` to toggle the
+bottom terminal. While typing in the terminal, press the tmux prefix
+(`Ctrl-a` with this repo's config) then `t` to hide it. Hiding moves the
+pane to a background window and keeps the shell and running commands alive.
+Press `Space` then `t` again in Helix to bring the same pane back. To leave
+the whole session running, press `Ctrl-a` then `d` and run the same tmux
+command to reattach later.
+
+From Helix, press `Space` then `l` to open LazyGit in a tmux popup in Helix's
+working directory. Press `q` in LazyGit to close it and return to Helix.
+For an open session, reload these bindings with `Ctrl-a` then `r` in tmux
+and `:config-reload` in Helix.
+In LazyGit, move through panels with the arrow keys or `j`/`k`; press `?` for
+the current panel's key list. In the Files panel, `Space` stages or unstages
+the selected file, `a` stages all files, and `c` commits staged changes. Use
+`p` to pull and `P` to push.
+
+Helix uses modal editing. Press `i` to insert text, `Esc` to return to normal
+mode, and `:w` / `:q` to save / quit. Press `?` in the editor for the built-in
+key reference. Common commands include `w`/`b` for word movement, `x` to select
+a line, `d` to delete the selection, `y` to copy it, `p` to paste, and `/` to
+search.
+
+Start Yazi with `yazi` in the current directory. Use arrow keys or
+`h`/`j`/`k`/`l` to navigate; `Enter` opens a file or directory, `q` quits,
+`/` searches, `.` toggles hidden files, and `Space` selects a file. Press `?`
+inside Yazi for its full key reference. This config shows hidden files by
+default, displays file sizes in the list, and uses a Gruvbox dark theme with
+status colors and a balanced three-pane layout.
 
 Other packages can be linked individually or together:
 

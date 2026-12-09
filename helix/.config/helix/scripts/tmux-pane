@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if ! command -v tmux >/dev/null 2>&1; then
+  printf 'tmux is required for this Helix action.\n' >&2
+  exit 127
+fi
+
+if [[ -z "${TMUX:-}" || -z "${TMUX_PANE:-}" ]]; then
+  printf 'Start or resume tmux with: tmux new-session -A -s helix\n' >&2
+  exit 1
+fi
+
+editor_pane="$TMUX_PANE"
+
+if [[ "${1:-}" == lazygit ]]; then
+  if ! command -v lazygit >/dev/null 2>&1; then
+    printf 'lazygit is not installed or is not on PATH.\n' >&2
+    exit 127
+  fi
+  exec tmux display-popup -t "$editor_pane" -d "$PWD" -E -w 90% -h 90% lazygit
+fi
+
+terminal_pane="$(tmux show-options -pqv -t "$editor_pane" @helix_terminal_pane)"
+if [[ -n "$terminal_pane" ]] &&
+  terminal_window="$(tmux display-message -p -t "$terminal_pane" '#{window_id}' 2>/dev/null)" &&
+  [[ -n "$terminal_window" ]]; then
+  editor_window="$(tmux display-message -p -t "$editor_pane" '#{window_id}')"
+  if [[ "$terminal_window" == "$editor_window" ]]; then
+    editor_session="$(tmux display-message -p -t "$editor_pane" '#{session_id}')"
+    exec tmux break-pane -d -s "$terminal_pane" -t "${editor_session}:" -n helix-terminal
+  fi
+  exec tmux join-pane -v -l 30% -s "$terminal_pane" -t "$editor_pane"
+fi
+
+terminal_pane="$(tmux split-window -v -l 30% -t "$editor_pane" -c "$PWD" -P -F '#{pane_id}')"
+tmux set-option -p -t "$terminal_pane" @helix_terminal 1
+tmux set-option -p -t "$editor_pane" @helix_terminal_pane "$terminal_pane"

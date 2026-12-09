@@ -16,13 +16,29 @@
 
 [core]
     # editor: left unset → git falls back to $EDITOR, then vi
-    pager = "less -FRX"                           # minimal, always available
+    pager = delta
     autocrlf = input
     filemode = true
     fsmonitor = true
     preloadindex = true
     untrackedCache = true
     excludesfile = ~/.gitignore_global
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    dark = true
+    navigate = true
+    line-numbers = true
+    side-by-side = 160
+    syntax-theme = gruvbox-dark
+    minus-style = "syntax #3c1f1e"
+    minus-emph-style = "syntax #9d3b30"
+    plus-style = "syntax #273522"
+    plus-emph-style = "syntax #4e6a35"
+    hunk-header-style = "syntax #458588"
+    hunk-header-decoration-style = "#458588 box"
 
 [init]
     defaultBranch = main

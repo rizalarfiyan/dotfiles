@@ -1,0 +1,29 @@
+theme = "gruvbox"
+
+[editor]
+line-number = "relative"
+mouse = true
+cursorline = true
+bufferline = "multiple"
+color-modes = true
+auto-format = true
+completion-trigger-len = 2
+idle-timeout = 250
+completion-timeout = 5
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.lsp]
+display-messages = true
+display-inlay-hints = true
+
+[editor.soft-wrap]
+enable = true
+
+[keys.normal.space]
+"=" = ":format"
+t = ':sh bash "${XDG_CONFIG_HOME:-$HOME/.config}/helix/scripts/tmux-pane" terminal'
+l = ':sh bash "${XDG_CONFIG_HOME:-$HOME/.config}/helix/scripts/tmux-pane" lazygit'

@@ -83,6 +83,121 @@ install_tree_sitter() {
   log_success "Installed Tree-sitter CLI to $LOCAL_BIN/tree-sitter."
 }
 
+install_helix() {
+  local arch asset_url temp_dir archive_dir binary
+  if [[ -x "$LOCAL_BIN/hx" ]]; then
+    log_info "Helix is already installed in $LOCAL_BIN; skipping its release download."
+    return 0
+  fi
+  case "$(uname -m)" in
+    x86_64) arch="x86_64" ;;
+    aarch64|arm64) arch="aarch64" ;;
+    *) log_error "Helix release binaries are not available for $(uname -m)."; return 1 ;;
+  esac
+  asset_url="$(curl -fsSL https://api.github.com/repos/helix-editor/helix/releases/latest | \
+    jq -r --arg arch "$arch" '[.assets[] | select(.name | test($arch + "-linux\\.tar\\.xz$"))][0].browser_download_url // empty')"
+  [[ -n "$asset_url" ]] || { log_error "No Helix Linux release archive was found for $arch."; return 1; }
+  temp_dir="$(mktemp -d)"
+  curl -fsSL "$asset_url" -o "$temp_dir/helix.tar.xz"
+  mkdir -p "$temp_dir/extract" "$LOCAL_BIN" "$HOME/.local/share/helix"
+  tar -xJf "$temp_dir/helix.tar.xz" -C "$temp_dir/extract"
+  archive_dir="$(find "$temp_dir/extract" -type d -name runtime -print -quit)"
+  [[ -n "$archive_dir" ]] || { rm -rf "$temp_dir"; log_error "Helix archive has no runtime directory."; return 1; }
+  binary="$(find "${archive_dir%/runtime}" -type f -name hx -print -quit)"
+  [[ -n "$binary" ]] || { rm -rf "$temp_dir"; log_error "Helix archive has no hx executable."; return 1; }
+  install -m 755 "$binary" "$LOCAL_BIN/hx"
+  ln -sfn "$archive_dir" "$HOME/.local/share/helix/runtime"
+  rm -rf "$temp_dir"
+  log_success "Installed Helix and its runtime from the official GitHub release."
+}
+
+install_delta() {
+  local arch asset_arch asset_url temp_dir binary
+  if command -v delta >/dev/null 2>&1; then
+    log_info "Delta is already installed; skipping its release download."
+    return 0
+  fi
+  case "$(uname -m)" in
+    x86_64) arch="x86_64"; asset_arch="x86_64" ;;
+    aarch64|arm64) arch="aarch64"; asset_arch="aarch64" ;;
+    *) log_error "Delta release binaries are not available for $(uname -m)."; return 1 ;;
+  esac
+  asset_url="$(curl -fsSL https://api.github.com/repos/dandavison/delta/releases/latest | \
+    jq -r --arg arch "$asset_arch" '[.assets[] | select(.name | test("linux.*\\.tar\\.gz$"; "i")) | select(.name | test($arch))][0].browser_download_url // empty')"
+  [[ -n "$asset_url" ]] || { log_error "No Delta Linux release archive was found for $arch."; return 1; }
+  temp_dir="$(mktemp -d)"
+  curl -fsSL "$asset_url" -o "$temp_dir/delta.tar.gz"
+  tar -xzf "$temp_dir/delta.tar.gz" -C "$temp_dir"
+  binary="$(find "$temp_dir" -type f -name delta -perm -u+x -print -quit)"
+  if [[ -z "$binary" ]]; then
+    rm -rf "$temp_dir"
+    log_error "Could not find the Delta executable in its release archive."
+    return 1
+  fi
+  install -m 755 "$binary" "$LOCAL_BIN/delta"
+  rm -rf "$temp_dir"
+  log_success "Installed Delta from its official GitHub release to $LOCAL_BIN/delta."
+}
+
+install_yazi() {
+  local arch asset_url temp_dir binary
+  if [[ -x "$LOCAL_BIN/yazi" && -x "$LOCAL_BIN/ya" ]]; then
+    log_info "Yazi is already installed in $LOCAL_BIN; skipping its release download."
+    return 0
+  fi
+  case "$(uname -m)" in
+    x86_64) arch="x86_64" ;;
+    aarch64|arm64) arch="aarch64" ;;
+    *) log_error "Yazi release binaries are not available for $(uname -m)."; return 1 ;;
+  esac
+  asset_url="$(curl -fsSL https://api.github.com/repos/sxyazi/yazi/releases/latest | \
+    jq -r --arg arch "$arch" '[.assets[] | select(.name | test("yazi-" + $arch + "-unknown-linux-musl\\.zip$"))][0].browser_download_url // empty')"
+  [[ -n "$asset_url" ]] || { log_error "No Yazi Linux release archive was found for $arch."; return 1; }
+  temp_dir="$(mktemp -d)"
+  curl -fsSL "$asset_url" -o "$temp_dir/yazi.zip"
+  unzip -q "$temp_dir/yazi.zip" -d "$temp_dir"
+  for binary in yazi ya; do
+    local source
+    source="$(find "$temp_dir" -type f -name "$binary" -print -quit)"
+    if [[ -z "$source" ]]; then
+      rm -rf "$temp_dir"
+      log_error "Could not find '$binary' in the Yazi release archive."
+      return 1
+    fi
+    install -m 755 "$source" "$LOCAL_BIN/$binary"
+  done
+  rm -rf "$temp_dir"
+  log_success "Installed Yazi and ya from the official GitHub release."
+}
+
+install_lazygit() {
+  local arch asset_url temp_dir binary
+  if [[ -x "$LOCAL_BIN/lazygit" ]]; then
+    log_info "LazyGit is already installed in $LOCAL_BIN; skipping its release download."
+    return 0
+  fi
+  case "$(uname -m)" in
+    x86_64) arch="x86_64" ;;
+    aarch64|arm64) arch="arm64" ;;
+    *) log_error "LazyGit release binaries are not available for $(uname -m)."; return 1 ;;
+  esac
+  asset_url="$(curl -fsSL https://api.github.com/repos/jesseduffield/lazygit/releases/latest | \
+    jq -r --arg arch "$arch" '[.assets[] | select(.name | test("linux.*\\.tar\\.gz$"; "i")) | select(.name | test($arch; "i"))][0].browser_download_url // empty')"
+  [[ -n "$asset_url" ]] || { log_error "No LazyGit Linux release archive was found for $arch."; return 1; }
+  temp_dir="$(mktemp -d)"
+  curl -fsSL "$asset_url" -o "$temp_dir/lazygit.tar.gz"
+  tar -xzf "$temp_dir/lazygit.tar.gz" -C "$temp_dir"
+  binary="$(find "$temp_dir" -type f -name lazygit -perm -u+x -print -quit)"
+  if [[ -z "$binary" ]]; then
+    rm -rf "$temp_dir"
+    log_error "Could not find the LazyGit executable in its release archive."
+    return 1
+  fi
+  install -m 755 "$binary" "$LOCAL_BIN/lazygit"
+  rm -rf "$temp_dir"
+  log_success "Installed LazyGit from its official GitHub release."
+}
+
 show_usage() {
   printf '%sUsage:%s %s <ACTION> [PACKAGE...|all]\n\n' "$BOLD" "$RESET" "$(basename "$0")"
   printf '%sActions:%s\n' "$BOLD" "$RESET"
@@ -132,8 +247,8 @@ install_deps() {
       log_info "Installing base packages and available command-line tools with apt."
       sudo apt-get update
       local apt_packages=(git zip unzip stow zsh curl wget fzf zoxide ripgrep fd-find bat jq tmux direnv neovim \
-        build-essential make gcc xclip python3 python3-venv)
-      local apt_optional=(eza gping lazygit)
+        build-essential make gcc xclip python3 python3-venv file ffmpeg poppler-utils)
+      local apt_optional=(eza gping resvg 7zip)
       for pkg in "${apt_optional[@]}"; do
         if apt-cache show "$pkg" >/dev/null 2>&1; then
           apt_packages+=("$pkg")
@@ -155,7 +270,7 @@ install_deps() {
       command -v pacman >/dev/null 2>&1 || { log_error "pacman was not found."; return 1; }
       log_info "Installing base packages and command-line tools with pacman."
       sudo pacman -Syu --needed git zip unzip stow zsh curl wget fzf zoxide ripgrep fd bat eza jq tmux \
-        direnv gping lazygit neovim base-devel xclip python
+        direnv gping neovim file ffmpeg 7zip poppler resvg base-devel xclip python
       ;;
     *)
       log_error "Unsupported distribution. Install stow, neovim, git, a C toolchain, Node.js, Python, and Go with your package manager."
@@ -173,9 +288,14 @@ install_deps() {
   install_atuin
   install_starship
   install_tree_sitter
+  install_yazi
+  install_helix
+  install_lazygit
+  install_delta
 
   # mise resolves and installs these only when the selected latest versions need updating.
   "$USER_BIN/mise" use --global go@latest node@latest
+  "$USER_BIN/mise" exec -- go install golang.org/x/tools/gopls@latest
 
   zsh_path="$(command -v zsh || true)"
   if [[ -n "$zsh_path" && "${current_shell##*/}" != "zsh" ]]; then
@@ -186,8 +306,8 @@ install_deps() {
     fi
   fi
 
-  log_success "Initial packages installed; mise configured with global latest Go and Node.js."
-  log_info "Run '$0 stow nvim zsh' to link LazyVim and the shell configuration, then start nvim."
+  log_success "Initial packages installed; mise configured with global latest Go and Node.js, and gopls installed."
+  log_info "Run '$0 stow nvim helix yazi zsh' to link editor, file manager, and shell configuration."
 }
 
 setup_directories() {
