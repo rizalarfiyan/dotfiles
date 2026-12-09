@@ -1,0 +1,27 @@
+# One Dark Pro canvas and UI surfaces, inheriting Helix's One Dark syntax colors.
+inherits = "onedark"
+
+"ui.background" = { fg = "#abb2bf", bg = "#282c34" }
+"ui.text" = { fg = "#abb2bf" }
+"ui.text.focus" = { fg = "#abb2bf", bg = "#3e4451", modifiers = ["bold"] }
+"ui.popup" = { bg = "#21252b" }
+"ui.help" = { fg = "#abb2bf", bg = "#21252b" }
+"ui.menu" = { fg = "#abb2bf", bg = "#21252b" }
+"ui.menu.selected" = { fg = "#282c34", bg = "#61afef" }
+"ui.statusline" = { fg = "#abb2bf", bg = "#21252b" }
+"ui.statusline.inactive" = { fg = "#7f848e", bg = "#21252b" }
+"ui.statusline.normal" = { fg = "#282c34", bg = "#61afef", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "#282c34", bg = "#98c379", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "#282c34", bg = "#c678dd", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "#7f848e", bg = "#21252b" }
+"ui.bufferline.active" = { fg = "#abb2bf", bg = "#3e4451", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "#21252b" }
+"ui.cursorline.primary" = { bg = "#2c323c" }
+
+[palette]
+black = "#282c34"
+light-black = "#21252b"
+gray = "#3e4451"
+faint-gray = "#2c323c"
+light-gray = "#5c6370"
+linenr = "#5c6370"

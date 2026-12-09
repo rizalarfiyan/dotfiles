@@ -32,6 +32,9 @@ repositories.
 The terminal UI palette uses One Dark Pro across Ghostty, Helix, Neovim,
 LazyGit/Delta, Yazi, tmux, Starship, and btop. Neovim installs its One Dark Pro
 theme through Lazy.nvim on its next launch.
+Git includes the dedicated Delta theme from `~/.config/git/delta.conf`; it
+provides syntax highlighting, navigable line-numbered diffs, and One Dark
+Pro-inspired added/removed lines and hunk decorations.
 
 Core package commands (Ubuntu's optional packages may not exist in every
 release's enabled repositories) are:
