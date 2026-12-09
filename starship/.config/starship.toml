@@ -17,35 +17,20 @@ $character
 
 right_format = """$all"""
 
-palette = "catppuccin_mocha"
+palette = "one_dark_pro"
 
-[palettes.catppuccin_mocha]
-rosewater = "#f5e0dc"
-flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-mauve = "#cba6f7"
-red = "#f38ba8"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-teal = "#94e2d5"
-sky = "#89dceb"
-sapphire = "#74c7ec"
-blue = "#89b4fa"
-lavender = "#b4befe"
-text = "#cdd6f4"
-subtext1 = "#bac2de"
-subtext0 = "#a6adc8"
-overlay2 = "#9399b2"
-overlay1 = "#7f849c"
-overlay0 = "#6c7086"
-surface2 = "#585b70"
-surface1 = "#45475a"
-surface0 = "#313244"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
+[palettes.one_dark_pro]
+red = "#e06c75"
+green = "#98c379"
+yellow = "#e5c07b"
+blue = "#61afef"
+purple = "#c678dd"
+cyan = "#56b6c2"
+text = "#abb2bf"
+subtext = "#7f848e"
+surface = "#3e4451"
+base = "#282c34"
+orange = "#d19a66"
 
 # [palettes.custom]
 # rosewater = "#f5e0dc"
@@ -108,7 +93,7 @@ RedHatEnterprise = "󱄛"
 #format = '[ $user ]($style)'
 
 [directory]
-style = "sapphire"
+style = "cyan"
 format = "[ $path ]($style)"
 #truncation_length = 4
 #truncation_symbol = "…/"
@@ -146,10 +131,10 @@ when = 'git rev-parse --is-inside-work-tree 2> /dev/null'
 format = "at $output"
 
 [git_branch]
-symbol = "[](black) "
+symbol = "[](base) "
 # format =  ' [$symbol$branch(:$remote_branch)]($style)[]'
-style = "fg:lavender bg:black"
-format =  '  on [$symbol$branch]($style)[](black)'
+style = "fg:blue bg:base"
+format =  '  on [$symbol$branch]($style)[](base)'
 
 [git_status]
 format = ' [($all_status$ahead_behind )]($style)'
@@ -199,8 +184,8 @@ format = '[ $symbol( $context) ]($style)'
 [time]
 disabled = true
 time_format = "%R"
-style = "bg:peach"
-format = '[[  $time ](fg:mantle bg:foam)]($style)'
+style = "bg:orange"
+format = '[[  $time ](fg:base bg:cyan)]($style)'
 
 [line_break]
 disabled = true 
@@ -209,7 +194,7 @@ disabled = true
 disabled = false
 success_symbol = '[𝘹](bold fg:green)'
 error_symbol = '[𝘹](bold fg:red)'
-vimcmd_symbol = '[](bold fg:creen)'
+vimcmd_symbol = '[](bold fg:cyan)'
 vimcmd_replace_one_symbol = '[](bold fg:purple)'
 vimcmd_replace_symbol = '[](bold fg:purple)'
-vimcmd_visual_symbol = '[](bold fg:lavender)'
+vimcmd_visual_symbol = '[](bold fg:blue)'

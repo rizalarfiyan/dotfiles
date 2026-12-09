@@ -1,4 +1,5 @@
 gui:
+  colorScheme: dark
   showCommandLog: false
   showFileTree: true
   showNumstatInFilesView: true
@@ -9,20 +10,21 @@ gui:
   border: rounded
   sidePanelWidth: 0.28
   mainPanelSplitMode: flexible
-  splitDiff: always
+  splitDiff: auto
   wrapLinesInDiffView: true
   showBranchCommitHash: true
   theme:
-    activeBorderColor: ['#fabd2f', bold]
-    inactiveBorderColor: ['#665c54']
-    searchingActiveBorderColor: ['#8ec07c', bold]
-    optionsTextColor: ['#fabd2f']
-    selectedLineBgColor: ['#504945']
-    inactiveViewSelectedLineBgColor: ['#282828']
-    cherryPickedCommitFgColor: ['#b8bb26']
-    markedBaseCommitFgColor: ['#83a598']
-    unstagedChangesColor: ['#fb4934']
-    defaultFgColor: ['#ebdbb2']
+    activeBorderColor: ['#61afef', bold]
+    inactiveBorderColor: ['#5c6370']
+    searchingActiveBorderColor: ['#98c379', bold]
+    optionsTextColor: ['#e5c07b']
+    selectedLineBgColor: ['#3e4451']
+    selectedLineFgColor: ['#abb2bf']
+    inactiveViewSelectedLineBgColor: ['#21252b']
+    cherryPickedCommitFgColor: ['#c678dd']
+    markedBaseCommitFgColor: ['#56b6c2']
+    unstagedChangesColor: ['#e06c75']
+    defaultFgColor: ['#abb2bf']
   mouseEvents: true
   skipDiscardChangeWarning: false
   showFileIcons: true

@@ -29,6 +29,10 @@ your login shell to zsh when needed. Optional packages such as `eza`, `gping`,
 `resvg`, and `7zip` are skipped with a warning when missing from enabled apt
 repositories.
 
+The terminal UI palette uses One Dark Pro across Ghostty, Helix, Neovim,
+LazyGit/Delta, Yazi, tmux, Starship, and btop. Neovim installs its One Dark Pro
+theme through Lazy.nvim on its next launch.
+
 Core package commands (Ubuntu's optional packages may not exist in every
 release's enabled repositories) are:
 
@@ -129,8 +133,8 @@ Start Yazi with `yazi` in the current directory. Use arrow keys or
 `h`/`j`/`k`/`l` to navigate; `Enter` opens a file or directory, `q` quits,
 `/` searches, `.` toggles hidden files, and `Space` selects a file. Press `?`
 inside Yazi for its full key reference. This config shows hidden files by
-default, displays file sizes in the list, and uses a Gruvbox dark theme with
-status colors and a balanced three-pane layout.
+default, displays file sizes in the list, and uses a One Dark palette shared
+with Helix, LazyGit, Delta, Ghostty, tmux, and the system monitor.
 
 Other packages can be linked individually or together:
 

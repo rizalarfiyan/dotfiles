@@ -32,13 +32,13 @@
     navigate = true
     line-numbers = true
     side-by-side = 160
-    syntax-theme = gruvbox-dark
-    minus-style = "syntax #3c1f1e"
-    minus-emph-style = "syntax #9d3b30"
-    plus-style = "syntax #273522"
-    plus-emph-style = "syntax #4e6a35"
-    hunk-header-style = "syntax #458588"
-    hunk-header-decoration-style = "#458588 box"
+    syntax-theme = OneHalfDark
+    minus-style = "syntax #3b292e"
+    minus-emph-style = "syntax #61343b"
+    plus-style = "syntax #2d3a32"
+    plus-emph-style = "syntax #3e5b45"
+    hunk-header-style = "syntax #56b6c2"
+    hunk-header-decoration-style = "#56b6c2 box"
 
 [init]
     defaultBranch = main

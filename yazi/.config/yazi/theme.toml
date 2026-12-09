@@ -1,69 +1,72 @@
-# Gruvbox dark palette shared with Helix and LazyGit.
+# One Dark Pro palette shared across the terminal tools.
+
+[app]
+overall = { bg = "#282c34" }
 
 [mgr]
-cwd = { fg = "#fabd2f", bold = true }
-find_keyword = { fg = "#fabd2f", bg = "#3c3836", bold = true, underline = true }
-find_position = { fg = "#fe8019", italic = true }
-marker_copied = { fg = "#b8bb26", bg = "#b8bb26" }
-marker_cut = { fg = "#fb4934", bg = "#fb4934" }
-marker_marked = { fg = "#83a598", bg = "#83a598" }
-marker_selected = { fg = "#fabd2f", bg = "#fabd2f" }
-count_copied = { fg = "#282828", bg = "#b8bb26" }
-count_cut = { fg = "#282828", bg = "#fb4934" }
-count_selected = { fg = "#282828", bg = "#fabd2f" }
+cwd = { fg = "#e5c07b", bold = true }
+find_keyword = { fg = "#282c34", bg = "#e5c07b", bold = true, underline = true }
+find_position = { fg = "#d19a66", italic = true }
+marker_copied = { fg = "#98c379", bg = "#98c379" }
+marker_cut = { fg = "#e06c75", bg = "#e06c75" }
+marker_marked = { fg = "#56b6c2", bg = "#56b6c2" }
+marker_selected = { fg = "#61afef", bg = "#61afef" }
+count_copied = { fg = "#282c34", bg = "#98c379" }
+count_cut = { fg = "#282c34", bg = "#e06c75" }
+count_selected = { fg = "#282c34", bg = "#61afef" }
 border_symbol = "│"
-border_style = { fg = "#665c54" }
+border_style = { fg = "#5c6370" }
 
 [tabs]
-active = { fg = "#282828", bg = "#fabd2f", bold = true }
-inactive = { fg = "#a89984", bg = "#3c3836" }
+active = { fg = "#282c34", bg = "#61afef", bold = true }
+inactive = { fg = "#7f848e", bg = "#21252b" }
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 
 [mode]
-normal_main = { fg = "#282828", bg = "#83a598", bold = true }
-normal_alt = { fg = "#83a598", bg = "#3c3836" }
-select_main = { fg = "#282828", bg = "#b8bb26", bold = true }
-select_alt = { fg = "#b8bb26", bg = "#3c3836" }
-unset_main = { fg = "#282828", bg = "#fb4934", bold = true }
-unset_alt = { fg = "#fb4934", bg = "#3c3836" }
+normal_main = { fg = "#282c34", bg = "#56b6c2", bold = true }
+normal_alt = { fg = "#56b6c2", bg = "#21252b" }
+select_main = { fg = "#282c34", bg = "#98c379", bold = true }
+select_alt = { fg = "#98c379", bg = "#21252b" }
+unset_main = { fg = "#282c34", bg = "#e06c75", bold = true }
+unset_alt = { fg = "#e06c75", bg = "#21252b" }
 
 [status]
-overall = { fg = "#ebdbb2", bg = "#282828" }
+overall = { fg = "#abb2bf", bg = "#282c34" }
 sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
-perm_type = { fg = "#8ec07c" }
-perm_read = { fg = "#fabd2f" }
-perm_write = { fg = "#fb4934" }
-perm_exec = { fg = "#b8bb26" }
-perm_sep = { fg = "#665c54" }
-progress_label = { fg = "#ebdbb2", bold = true }
-progress_normal = { fg = "#83a598", bg = "#3c3836" }
-progress_error = { fg = "#fb4934", bg = "#3c3836" }
+perm_type = { fg = "#56b6c2" }
+perm_read = { fg = "#e5c07b" }
+perm_write = { fg = "#e06c75" }
+perm_exec = { fg = "#98c379" }
+perm_sep = { fg = "#5c6370" }
+progress_label = { fg = "#abb2bf", bold = true }
+progress_normal = { fg = "#61afef", bg = "#3e4451" }
+progress_error = { fg = "#e06c75", bg = "#3e4451" }
 
 [select]
-border = { fg = "#83a598" }
-active = { fg = "#fabd2f", bold = true }
+border = { fg = "#56b6c2" }
+active = { fg = "#e5c07b", bold = true }
 
 [input]
-border = { fg = "#83a598" }
-title = { fg = "#fabd2f", bold = true }
-value = { fg = "#ebdbb2" }
+border = { fg = "#56b6c2" }
+title = { fg = "#e5c07b", bold = true }
+value = { fg = "#abb2bf" }
 selected = { reversed = true }
 
 [which]
 cols = 3
-mask = { bg = "#282828" }
-cand = { fg = "#fabd2f", bold = true }
-rest = { fg = "#a89984" }
-desc = { fg = "#83a598" }
+mask = { bg = "#282c34" }
+cand = { fg = "#e5c07b", bold = true }
+rest = { fg = "#7f848e" }
+desc = { fg = "#56b6c2" }
 separator = " 󰁔 "
-separator_style = { fg = "#665c54" }
+separator_style = { fg = "#5c6370" }
 
 [filetype]
 rules = [
-  { url = "*/", fg = "#83a598", bold = true },
-  { url = "*", is = "exec", fg = "#b8bb26", bold = true },
-  { url = "*", is = "link", fg = "#8ec07c", italic = true },
-  { url = "*", is = "orphan", fg = "#fb4934", bold = true },
+  { url = "*/", fg = "#61afef", bold = true },
+  { url = "*", is = "exec", fg = "#98c379", bold = true },
+  { url = "*", is = "link", fg = "#56b6c2", italic = true },
+  { url = "*", is = "orphan", fg = "#e06c75", bold = true },
 ]

@@ -198,6 +198,28 @@ install_lazygit() {
   log_success "Installed LazyGit from its official GitHub release."
 }
 
+install_nerd_font() {
+  local font temp_dir font_dir archive
+  for font in JetBrainsMono FiraCode; do
+    font_dir="$HOME/.local/share/fonts/NerdFonts/$font"
+    if [[ -d "$font_dir" ]] && find "$font_dir" -type f \( -name '*.ttf' -o -name '*.otf' \) -print -quit | grep -q .; then
+      log_info "$font Nerd Font is already installed; skipping its release download."
+      continue
+    fi
+    temp_dir="$(mktemp -d)"
+    archive="$temp_dir/$font.tar.xz"
+    mkdir -p "$font_dir"
+    curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$font.tar.xz" -o "$archive"
+    tar -xJf "$archive" -C "$font_dir"
+    rm -rf "$temp_dir"
+    log_success "Installed $font Nerd Font to $font_dir."
+  done
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f "$HOME/.local/share/fonts/NerdFonts"
+  fi
+  log_info "Restart terminal applications after installing fonts."
+}
+
 show_usage() {
   printf '%sUsage:%s %s <ACTION> [PACKAGE...|all]\n\n' "$BOLD" "$RESET" "$(basename "$0")"
   printf '%sActions:%s\n' "$BOLD" "$RESET"
@@ -247,7 +269,7 @@ install_deps() {
       log_info "Installing base packages and available command-line tools with apt."
       sudo apt-get update
       local apt_packages=(git zip unzip stow zsh curl wget fzf zoxide ripgrep fd-find bat jq tmux direnv neovim \
-        build-essential make gcc xclip python3 python3-venv file ffmpeg poppler-utils)
+        build-essential make gcc xclip python3 python3-venv file ffmpeg poppler-utils fontconfig)
       local apt_optional=(eza gping resvg 7zip)
       for pkg in "${apt_optional[@]}"; do
         if apt-cache show "$pkg" >/dev/null 2>&1; then
@@ -270,7 +292,7 @@ install_deps() {
       command -v pacman >/dev/null 2>&1 || { log_error "pacman was not found."; return 1; }
       log_info "Installing base packages and command-line tools with pacman."
       sudo pacman -Syu --needed git zip unzip stow zsh curl wget fzf zoxide ripgrep fd bat eza jq tmux \
-        direnv gping neovim file ffmpeg 7zip poppler resvg base-devel xclip python
+        direnv gping neovim file ffmpeg 7zip poppler resvg fontconfig base-devel xclip python
       ;;
     *)
       log_error "Unsupported distribution. Install stow, neovim, git, a C toolchain, Node.js, Python, and Go with your package manager."
@@ -292,6 +314,7 @@ install_deps() {
   install_helix
   install_lazygit
   install_delta
+  install_nerd_font
 
   # mise resolves and installs these only when the selected latest versions need updating.
   "$USER_BIN/mise" use --global go@latest node@latest
