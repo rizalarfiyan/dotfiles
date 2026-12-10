@@ -1,5 +1,26 @@
 # Dotfiles
 
+## Browser terminal file transfer
+
+For ttyd with `enableTrzsz=true`, run `./manage.sh install-transfers` once
+(also included in `install-deps`). This installs pinned `trz` and `tsz` binaries
+in `~/.local/bin` using Go. Reload the shell or source
+`~/.config/zsh/functions.zsh` to load these helpers:
+
+```sh
+upload                   # local file picker -> current VPS directory
+upload ~/Downloads       # local files -> this VPS directory
+upload -d                # upload a local directory
+download ./report.pdf    # VPS file -> chosen local directory
+download -d ./project    # download a directory recursively
+```
+
+Use desktop Chrome or Edge over HTTPS for the File System Access API.
+You can also drop files onto an idle ttyd shell to upload. Transfers use the
+existing terminal connection and work inside tmux. `trz` and `tsz` can be used
+directly; `--help` lists all options. Existing names are renamed by default;
+add `-y` only when you intend to overwrite. Keep the tab open until complete.
+
 GNU Stow packages for a Linux workstation. `manage.sh` links each package into
 `$HOME`; for example, the `nvim` package provides `~/.config/nvim`.
 

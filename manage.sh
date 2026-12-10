@@ -229,6 +229,7 @@ show_usage() {
   printf '  adopt               Adopt existing target files into the repo\n'
   printf '  list                List available packages\n'
   printf '  install-deps        Install common tools on Ubuntu/Debian or Arch\n'
+  printf '  install-transfers   Install ttyd browser upload/download tools\n'
   printf '  help                Show this help\n\n'
   printf '%sExamples:%s\n' "$BOLD" "$RESET"
   printf '  %s stow all\n  %s restow zsh nvim\n  %s delete git tmux\n  %s install-deps\n' \
@@ -319,6 +320,7 @@ install_deps() {
   # mise resolves and installs these only when the selected latest versions need updating.
   "$USER_BIN/mise" use --global go@latest node@latest
   "$USER_BIN/mise" exec -- go install golang.org/x/tools/gopls@latest
+  bash "$DOTFILES_DIR/scripts/install-terminal-transfer.sh"
 
   zsh_path="$(command -v zsh || true)"
   if [[ -n "$zsh_path" && "${current_shell##*/}" != "zsh" ]]; then
@@ -346,6 +348,7 @@ main() {
   case "$action" in
     help|-h|--help) show_usage; return 0 ;;
     install-deps|deps) install_deps; return ;;
+    install-transfers) bash "$DOTFILES_DIR/scripts/install-terminal-transfer.sh"; return ;;
     list)
       local packages=()
       mapfile -t packages < <(get_all_packages)

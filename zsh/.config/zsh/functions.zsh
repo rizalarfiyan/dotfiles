@@ -1,4 +1,19 @@
 # ---------------------------------------------------------------------------
+#  Download and upload using tsz and trz
+# ---------------------------------------------------------------------------
+upload() {
+  command trz "$@"
+}
+
+download() {
+  if (( $# == 0 )); then
+    print -u2 'Usage: download FILE... (or download -d DIRECTORY)'
+    return 2
+  fi
+  command tsz "$@"
+}
+
+# ---------------------------------------------------------------------------
 # Quick directory creation and navigation helpers
 # ---------------------------------------------------------------------------
 function mkcd takedir() {
